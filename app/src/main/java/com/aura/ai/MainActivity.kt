@@ -59,7 +59,7 @@ import java.net.HttpURLConnection
 import java.net.URL
 import java.security.MessageDigest
 
-private const val MODEL_FILE = "qwen2.5-0.5b-instruct-q4_k_m.gguf"
+private const val MODEL_FILE = "Qwen2.5-0.5B-Instruct-Q4_K_M.gguf"
 private const val MODEL_URL =
     "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf"
 private const val MODEL_SHA256 =
@@ -203,7 +203,7 @@ private fun AuraChatScreen(context: Context) {
                             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2479A8))
                         ) {
                             if (busy) CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
-                            Text(if (busy) "થોડી રાહ જો…" else "Local AI શરૂ કરો • આશરે 491 MB")
+                            Text(if (busy) "થોડી રાહ જો…" else "Local AI શરૂ કરો • આશરે 398 MB")
                         }
                     }
                 }
