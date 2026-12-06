@@ -29,7 +29,7 @@ A truly independent assistant does not mean training a frontier-scale model from
 
 - [ ] Android app shell and AURA identity
 - [ ] Local conversation interface
-- [ ] Local model runtime evaluation on the target phone
+- [x] Integrate llama.cpp Android runtime and Qwen2.5-0.5B Q4_K_M first-run download\n- [ ] Validate model loading and inference on the Realme 8i
 - [ ] On-device conversation memory
 - [ ] Natural female-voice text-to-speech and speech input
 - [ ] Permissioned Android actions
@@ -38,4 +38,4 @@ A truly independent assistant does not mean training a frontier-scale model from
 
 ## Current status
 
-Project foundation only. No working APK has been built yet.
+The Android chat UI is connected to an on-device llama.cpp runtime. On first launch, the user can download the approximately 398 MB Qwen2.5-0.5B-Instruct Q4_K_M GGUF model; the app verifies its SHA-256 before loading it locally. Chat inference is designed to run on-device with CPU threads and a 2,048-token context. A successful CI build does not yet prove that the model loads or performs acceptably on the target phone; device testing is still required.
