@@ -9,7 +9,7 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.aura.ai"
+        applicationId = "com.aura.ai.independent"
         minSdk = 26
         targetSdk = 35
         versionCode = 1
