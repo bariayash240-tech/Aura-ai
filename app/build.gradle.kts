@@ -4,6 +4,11 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+val releaseKeystorePath = System.getenv("AURA_KEYSTORE_PATH")
+val releaseKeystorePassword = System.getenv("AURA_KEYSTORE_PASSWORD")
+val hasReleaseSigning = !releaseKeystorePath.isNullOrBlank() &&
+    !releaseKeystorePassword.isNullOrBlank()
+
 android {
     namespace = "com.aura.ai"
     compileSdk = 35
@@ -16,18 +21,22 @@ android {
         versionName = "0.3.0"
     }
 
-    signingConfigs {
-        create("release") {
-            storeFile = file(System.getenv("AURA_KEYSTORE_PATH") ?: error("AURA_KEYSTORE_PATH is missing"))
-            storePassword = System.getenv("AURA_KEYSTORE_PASSWORD") ?: error("AURA_KEYSTORE_PASSWORD is missing")
-            keyAlias = "aura"
-            keyPassword = System.getenv("AURA_KEYSTORE_PASSWORD") ?: error("AURA_KEYSTORE_PASSWORD is missing")
+    if (hasReleaseSigning) {
+        signingConfigs {
+            create("release") {
+                storeFile = file(releaseKeystorePath!!)
+                storePassword = releaseKeystorePassword!!
+                keyAlias = "aura"
+                keyPassword = releaseKeystorePassword!!
+            }
         }
     }
 
     buildTypes {
         getByName("release") {
-            signingConfig = signingConfigs.getByName("release")
+            if (hasReleaseSigning) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             isMinifyEnabled = false
         }
     }
