@@ -192,7 +192,7 @@ class AuraChatViewModel(app: Application) : AndroidViewModel(app) {
             try {
                 var response = ""
                 checkNotNull(conversation).sendMessageAsync(text).collect { chunk ->
-                    response += chunk.text
+                    response += chunk.toString()
                     _state.update { current ->
                         current.copy(
                             messages = current.messages.map { line ->
