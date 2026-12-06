@@ -61,7 +61,7 @@ import java.security.MessageDigest
 
 private const val MODEL_FILE = "Qwen2.5-0.5B-Instruct-Q4_K_M.gguf"
 private const val MODEL_URL =
-    "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf"
+    "https://huggingface.co/bartowski/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/Qwen2.5-0.5B-Instruct-Q4_K_M.gguf"
 private const val MODEL_SHA256 =
     "6eb923e7d26e9cea28811e1a8e852009b21242fb157b26149d3b188f3a8c8653"
 
