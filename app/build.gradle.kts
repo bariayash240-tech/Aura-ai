@@ -12,8 +12,24 @@ android {
         applicationId = "com.aura.ai.independent"
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "0.3.0"
+    }
+
+    signingConfigs {
+        create("release") {
+            storeFile = file(System.getenv("AURA_KEYSTORE_PATH") ?: error("AURA_KEYSTORE_PATH is missing"))
+            storePassword = System.getenv("AURA_KEYSTORE_PASSWORD") ?: error("AURA_KEYSTORE_PASSWORD is missing")
+            keyAlias = "aura"
+            keyPassword = System.getenv("AURA_KEYSTORE_PASSWORD") ?: error("AURA_KEYSTORE_PASSWORD is missing")
+        }
+    }
+
+    buildTypes {
+        getByName("release") {
+            signingConfig = signingConfigs.getByName("release")
+            isMinifyEnabled = false
+        }
     }
 
     buildFeatures { compose = true }
