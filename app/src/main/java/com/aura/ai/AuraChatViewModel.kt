@@ -182,9 +182,57 @@ class AuraChatViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    private fun extractRememberedName(text: String): String? {
+        val patterns = listOf(
+            Regex("""(?i)\bmy\s+name\s+is\s+([\p{L}][\p{L}'-]{1,29})\b"""),
+            Regex("""(?i)\bmaru\s+(?:naam|nam)\s+([\p{L}][\p{L}'-]{1,29})\s+(?:che|chhe)\b"""),
+            Regex("""મારું\s+નામ\s+([\p{L}][\p{L}'-]{1,29})\s+છે""")
+        )
+        return patterns.firstNotNullOfOrNull { it.find(text)?.groupValues?.get(1) }
+            ?.replaceFirstChar { it.uppercase() }
+    }
+
+    private fun isNameQuestion(text: String): Boolean {
+        return Regex(
+            """(?i)(?:\bwhat(?:'s| is)\s+my\s+name\b|\bdo\s+you\s+remember\s+my\s+name\b|\bmaru\s+(?:naam|nam)\s+(?:shu|su)\s+(?:che|chhe)\b|મારું\s+નામ\s+શું\s+છે)"""
+        ).containsMatchIn(text)
+    }
+
+    private fun addLocalMemoryReply(userText: String, reply: String) {
+        val userId = System.currentTimeMillis()
+        _state.update { current ->
+            current.copy(
+                error = null,
+                messages = current.messages + listOf(
+                    AuraChatLine(userId, userText, true),
+                    AuraChatLine(userId + 1, reply, false)
+                )
+            )
+        }
+    }
+
     fun sendMessage(rawText: String) {
         val text = rawText.trim()
         if (text.isEmpty() || !_state.value.modelReady) return
+
+        // Keep simple personal facts in private app storage, independently of model quality.
+        val memory = getApplication<Application>().getSharedPreferences("aura_memory", 0)
+        val extractedName = extractRememberedName(text)
+        if (extractedName != null) {
+            memory.edit().putString("user_name", extractedName).apply()
+        }
+        val rememberedName = memory.getString("user_name", null)
+        val asksName = isNameQuestion(text)
+        if (extractedName != null || (asksName && rememberedName != null)) {
+            val reply = if (asksName && rememberedName != null) {
+                "તારું નામ $rememberedName છે. 😊"
+            } else {
+                "બરાબર, હું યાદ રાખીશ કે તારું નામ $extractedName છે. 😊"
+            }
+            modelScope.launch { addLocalMemoryReply(text, reply) }
+            return
+        }
+
         modelScope.launch {
             val userId = System.currentTimeMillis()
             val answerId = userId + 1
